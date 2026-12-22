@@ -11,10 +11,13 @@
     <meta property="og:type" content="profile">
     <meta property="og:title" content="Ona Nell — EYS Attorneys">
     <meta property="og:description" content="Director · BLC LLB · EYS Prokureurs · Attorneys, Pretoria">
-    <meta property="og:image" content="profile.jpeg"> <!-- use absolute URL for best results -->
+    <meta property="og:image" content="../assets/profile.jpeg"> <!-- use absolute URL for best results -->
 
-    <!-- Favicon: the maroon square from the EYS monogram -->
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%239D2440'/%3E%3Cg fill='%23fff'%3E%3Crect x='50' y='0' width='21.4' height='100'/%3E%3Crect x='14' y='0' width='57.4' height='21.4'/%3E%3Crect x='18' y='45' width='53.4' height='17.9'/%3E%3Crect x='14' y='78.6' width='57.4' height='21.4'/%3E%3C/g%3E%3C/svg%3E">
+    <!-- Favicon: the EYS logo on its charcoal tile -->
+    <link rel="icon" type="image/png" sizes="64x64" href="../assets/favicon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="../assets/favicon-16.png">
+    <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -324,9 +327,9 @@
 
         <!-- Header: EYS logo, top right -->
         <header class="card-header">
-            <!-- The real EYS logo lives at ../logo.png.
+            <!-- The real EYS logo lives at ../assets/logo.png.
                  If it is missing, the SVG monogram below is shown instead. -->
-            <img id="logo" class="logo" src="../logo.png" alt="EYS — Prokureurs · Attorneys"
+            <img id="logo" class="logo" src="../assets/logo.png" alt="EYS — Prokureurs · Attorneys"
                  onerror="document.getElementById('logo-svg').style.display='block'; this.remove();">
             <svg id="logo-svg" class="logo-svg" viewBox="-4 -7 197 111" style="display:none" role="img" aria-label="EYS logo">
                 <rect x="0" y="0" width="71.4" height="100" fill="#9D2440"/>
