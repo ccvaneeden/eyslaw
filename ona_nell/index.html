@@ -3,320 +3,430 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ona Nell | EYS Attorneys</title>
+    <title>Ona Nell — EYS Attorneys | Digital Business Card</title>
+    <meta name="description" content="Ona Nell, Director (BLC LLB) at EYS Prokureurs · Attorneys, Pretoria. Cell, email, office details and save-to-contacts.">
+    <meta name="theme-color" content="#201E1F">
+
+    <!-- Social preview cards (WhatsApp / LinkedIn). Replace URLs with your GitHub Pages URL. -->
+    <meta property="og:type" content="profile">
+    <meta property="og:title" content="Ona Nell — EYS Attorneys">
+    <meta property="og:description" content="Director · BLC LLB · EYS Prokureurs · Attorneys, Pretoria">
+    <meta property="og:image" content="profile.jpeg"> <!-- use absolute URL for best results -->
+
+    <!-- Favicon: the maroon square from the EYS monogram -->
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%239D2440'/%3E%3Cg fill='%23fff'%3E%3Crect x='50' y='0' width='21.4' height='100'/%3E%3Crect x='14' y='0' width='57.4' height='21.4'/%3E%3Crect x='18' y='45' width='53.4' height='17.9'/%3E%3Crect x='14' y='78.6' width='57.4' height='21.4'/%3E%3C/g%3E%3C/svg%3E">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+
     <style>
         :root {
-            --bg-dark: #1A1A1A;
-            --primary-red: #8C182B;
-            --text-dark: #333333;
-            --text-light: #FFFFFF;
-            --panel-bg: #EAEAEA;
+            --ink:      #201E1F;   /* charcoal from the card */
+            --ink-soft: #2A2829;
+            --maroon:   #9D2440;   /* brand crimson sampled from the card */
+            --maroon-hot: #B32B4C;
+            --paper:    #EAEBED;   /* light grey band */
+            --text-dark: #1e1d1d;
+            --muted-dark: #5c5a5b;
+            --text-light: #d9d7d7;
+            --radius: 22px;
+            --pad: 30px;
+            --photo: 152px;        /* portrait diameter */
+            --slope: 70px;         /* diagonal drop across the card width */
+            --rule: 12px;          /* maroon stripe thickness */
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        html { -webkit-text-size-adjust: 100%; }
 
         body {
-            background-color: #121212;
+            font-family: 'Montserrat', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background: radial-gradient(120% 90% at 50% 0%, #1b1a1a 0%, #121111 55%, #0d0c0c 100%);
+            min-height: 100svh;
             display: flex;
             justify-content: center;
             align-items: center;
-            min-height: 100vh;
-            padding: 20px;
+            padding: 30px 18px 46px;
+            color: var(--text-dark);
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* Business Card Container */
+        ::selection { background: var(--maroon); color: #fff; }
+
+        /* ============ The card ============ */
         .card {
             width: 100%;
-            max-width: 550px;
-            background-color: var(--bg-dark);
-            color: var(--text-light);
+            max-width: 460px;
+            background: var(--ink);
+            border-radius: var(--radius);
             overflow: hidden;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-            display: flex;
-            flex-direction: column;
             position: relative;
+            box-shadow:
+                0 30px 70px -18px rgba(0,0,0,.75),
+                0 4px 16px rgba(0,0,0,.45),
+                0 0 0 1px rgba(255,255,255,.05);
+            animation: rise .6s cubic-bezier(.2,.7,.25,1) both;
         }
 
-        /* Top Bar & Logo Area */
+        @keyframes rise {
+            from { opacity: 0; transform: translateY(14px); }
+            to   { opacity: 1; transform: none; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .card, .card * { animation: none !important; transition: none !important; }
+        }
+
+        /* ---- Header: logo sits top-right in the charcoal band ---- */
         .card-header {
-            background-color: var(--bg-dark);
-            padding: 25px 30px 10px 30px;
+            background: var(--ink);
+            padding: 26px var(--pad) 0;
             display: flex;
             justify-content: flex-end;
+        }
+
+        .logo { height: 56px; width: auto; display: block; }
+        .logo-svg { height: 56px; width: auto; display: block; }
+
+        /* ---- The signature diagonal: charcoal → maroon rule → paper ----
+           One intentional cut, sloping down left→right like the print card,
+           with the thin maroon rule running parallel to it. */
+        .stripe {
+            height: calc(var(--slope) + var(--rule));
+            background: var(--ink);
             position: relative;
         }
-
-        /* Angular Red Accent via CSS Clip-Path */
-        .card-header::before {
+        .stripe::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 20px;
-            background-color: var(--primary-red);
-            clip-path: polygon(0 0, 100% 0, 100% 40%, 0 85%);
-            z-index: 1;
+            inset: 0;
+            background: var(--maroon);
+            clip-path: polygon(0 0, 100% var(--slope), 100% calc(var(--slope) + var(--rule)), 0 var(--rule));
         }
 
-        .logo-placeholder {
-            width: 100px;
-            height: 60px;
-            background-color: #8C182B;
-            border: 2px solid #FFF;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            font-size: 28px;
-            z-index: 2;
-            color: #FFF;
-            letter-spacing: -1px;
-        }
-
-        /* Main Bio Section (Light Content Area) */
-        .card-body {
-            background-color: var(--panel-bg);
+        /* ---- Paper band: name, title, contact, actions ---- */
+        .identity {
+            background: var(--paper);
             color: var(--text-dark);
-            padding: 30px 30px 20px 30px;
-            display: flex;
-            align-items: center;
-            gap: 25px;
-            clip-path: polygon(0 0, 100% 12%, 100% 100%, 0 100%);
-            margin-top: -10px;
+            margin-top: calc(-1 * (var(--slope) + var(--rule)));
+            padding: calc(var(--slope) + var(--rule) + 18px) var(--pad) 44px;
+            clip-path: polygon(0 var(--rule), 100% calc(var(--slope) + var(--rule)), 100% 100%, 0 100%);
+            position: relative;
             z-index: 2;
         }
 
-        .profile-container {
-            flex-shrink: 0;
+        /* Oversized monogram watermark bleeding off the right edge (fills the dead zone) */
+        .watermark {
+            position: absolute;
+            right: -46px;
+            bottom: 0px;
+            width: 200px;
+            color: var(--text-dark);
+            opacity: .028;
+            pointer-events: none;
         }
 
-        .profile-pic {
-            width: 140px;
-            height: 140px;
-            border-radius: 50%;
-            border: 3px solid var(--text-light);
-            object-fit: cover;
-            box-shadow: 0 4px 10px rgba(0,0,0,0.15);
-            background-color: #ccc;
-        }
-
-        .bio-info {
+        .id-content {
+            position: relative;
+            z-index: 1;
+            padding-left: calc(var(--photo) + 18px); /* clears the overhanging portrait */
+            min-height: calc(var(--photo) + 8px);
             display: flex;
             flex-direction: column;
-            width: 100%;
+            justify-content: center;
         }
 
-        .bio-info h1 {
-            font-size: 32px;
+        h1 {
+            font-size: clamp(27px, 9vw, 37px);
+            font-weight: 800;
+            letter-spacing: .01em;
+            line-height: 1.05;
+            color: #141313;
+        }
+
+        .title-line {
+            margin-top: 7px;
+            font-size: 12.5px;
             font-weight: 700;
-            color: #111;
-            margin-bottom: 4px;
-        }
-
-        .title-tag {
-            font-size: 14px;
-            font-weight: bold;
             text-transform: uppercase;
-            letter-spacing: 0.5px;
-            color: #222;
-            margin-bottom: 15px;
+            letter-spacing: .14em;
+            color: var(--muted-dark);
+            white-space: nowrap;
         }
+        .title-line .sep { font-weight: 400; margin: 0 7px; color: #9a9798; }
+        .title-line em { font-style: italic; font-weight: 600; letter-spacing: .08em; } /* italic degrees, like the card */
 
-        /* Workflow Action Button Setup */
-        .save-contact-btn {
+        .contact-list { margin-top: 18px; display: grid; gap: 6px; }
+        .contact-row {
+            display: grid;
+            grid-template-columns: 74px minmax(0, 1fr);   /* colon-aligned label column */
+            align-items: baseline;
+            font-size: 15px;
+        }
+        .contact-row .label {
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--muted-dark);
+        }
+        .contact-row a {
+            min-width: 0;
+            overflow-wrap: anywhere;
+            color: var(--maroon);
+            font-weight: 700;
+            text-decoration: none;
+            letter-spacing: .01em;
+        }
+        .contact-row a:hover { color: var(--maroon-hot); text-decoration: underline; text-underline-offset: 3px; }
+
+        /* ---- Actions ---- */
+        .actions {
+            margin-top: 18px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 12px;
+        }
+        .icons { display: flex; gap: 10px; }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            background: var(--maroon);
+            color: #fff;
+            font: 700 12px/1 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: .08em;
+            text-decoration: none;
+            padding: 13px 18px;
+            border-radius: 8px;
+            white-space: nowrap;
+            box-shadow: 0 5px 12px -4px rgba(157,36,64,.42);
+            transition: background .18s ease, transform .12s ease, box-shadow .18s ease;
+        }
+        .btn:hover { background: var(--maroon-hot); transform: translateY(-1px); box-shadow: 0 9px 18px -5px rgba(157,36,64,.6); }
+        .btn:active { transform: translateY(1px); }
+        .btn svg { width: 16px; height: 16px; flex: none; }
+
+        .icon-btn {
+            width: 41px; height: 41px;
+            border-radius: 50%;
+            border: 1.5px solid rgba(32,30,31,.28);
+            background: transparent;
+            color: var(--ink);
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            background-color: var(--primary-red);
-            color: var(--text-light) !important;
             text-decoration: none;
-            font-weight: bold;
-            font-size: 13px;
-            padding: 10px 16px;
-            border-radius: 4px;
-            margin-bottom: 18px;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            align-self: flex-start;
-            box-shadow: 0 4px 6px rgba(0,0,0,0.15);
-            transition: background-color 0.2s ease, transform 0.1s ease;
+            transition: border-color .18s ease, color .18s ease, background .18s ease, transform .12s ease;
         }
+        .icon-btn svg { width: 17px; height: 17px; }
+        .icon-btn:hover { border-color: var(--maroon); color: var(--maroon); background: rgba(157,36,64,.06); transform: translateY(-1px); }
 
-        .save-contact-btn:hover {
-            background-color: #a71d32;
-            transform: translateY(-1px);
-        }
-
-        .save-contact-btn:active {
-            transform: translateY(1px);
-        }
-
-        .contact-row {
-            font-size: 14px;
-            margin-bottom: 6px;
-            color: #333;
-        }
-
-        .contact-row strong {
-            text-transform: uppercase;
-            font-size: 12px;
-            color: #555;
-            display: inline-block;
-            width: 65px;
-        }
-
-        .contact-row a {
-            color: var(--primary-red);
-            text-decoration: none;
-            font-weight: 500;
-        }
-
-        /* Footer Office Details (Dark Area) */
+        /* ---- Charcoal footer: portrait straddles the seam, then office details ---- */
         .card-footer {
-            padding: 35px 30px 20px 30px;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            font-size: 12px;
-            line-height: 1.6;
-            color: #CCCCCC;
-        }
-
-        .footer-column a {
-            color: #CCCCCC;
-            text-decoration: none;
-        }
-
-        .footer-column a:hover {
-            color: #FFF;
-        }
-
-        .right-align {
-            text-align: right;
-        }
-
-        /* Bottom Banner Line */
-        .bottom-banner {
-            grid-column: span 2;
-            text-align: center;
-            border-top: 1px solid #333;
-            padding-top: 15px;
-            margin-top: 10px;
-            font-size: 14px;
-            font-weight: bold;
-            letter-spacing: 4px;
-            text-transform: uppercase;
+            position: relative;
+            z-index: 3;
+            background: var(--ink);
+            padding: 22px var(--pad) 30px;
             color: var(--text-light);
         }
 
-        .bottom-banner span {
-            color: var(--primary-red);
-            margin: 0 5px;
+        .portrait {
+            position: absolute;
+            left: var(--pad);
+            bottom: calc(100% - 20px);      /* the circle just bleeds across the seam, like the print card */
+            width: var(--photo);
+            height: var(--photo);
+            border-radius: 50%;
+            object-fit: cover;
+            object-position: center 30%;   /* bias crop upward for the 486x594 source */
+            z-index: 4;
+            background: #3a3839;
+            box-shadow:
+                0 0 0 2.5px var(--ink),
+                0 0 0 4.5px #ffffff,
+                0 12px 28px rgba(0,0,0,.45);
         }
 
-        /* Mobile Adjustments */
-        @media (max-width: 480px) {
-            .card-body {
-                flex-direction: column;
-                text-align: center;
-                padding-top: 30px;
-                clip-path: none;
-                margin-top: 0;
-            }
+        .foot-grid {
+            margin-top: 44px;               /* clears the overhanging portrait */
+            display: grid;
+            grid-template-columns: 1fr 1.25fr;
+            column-gap: 16px;
+            font-size: 12.5px;
+            line-height: 1.85;
+        }
 
-            .card-header::before {
-                clip-path: none;
-                height: 75px;
-            }
+        .foot-grid address { font-style: normal; }
+        .foot-right { text-align: right; }
+        .foot-grid .fl { color: #b9b6b6; }   /* field labels: Tel, Faks — slightly dimmer */
+        .foot-grid a { color: var(--text-light); text-decoration: none; white-space: nowrap; border-bottom: 1px solid rgba(217,215,215,.25); transition: color .15s ease, border-color .15s ease; }
+        .foot-grid a:hover { color: #fff; border-color: #fff; }
+        .foot-grid .site { font-weight: 600; }
 
-            .save-contact-btn {
-                align-self: center;
-                width: 100%;
-            }
+        /* ---- Maroon banner ---- */
+        .tagline {
+            background: var(--maroon);
+            color: #fff;
+            text-align: center;
+            padding: 15px 12px 16px;
+            font-size: 13px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: .38em;
+            text-indent: .38em; /* balance the trailing letter-space so it stays optically centred */
+            white-space: nowrap;
+        }
+        .tagline .dot { font-weight: 400; font-size: 1.2em; margin: 0 .3em; }
 
-            .contact-row strong {
-                width: auto;
-                display: block;
-                margin-bottom: 2px;
-            }
+        /* ---- Responsive ---- */
+        @media (max-width: 420px) {
+            :root { --pad: 22px; --photo: 112px; --slope: 56px; }
+            .logo, .logo-svg { height: 46px; }
+            .card-footer { padding-bottom: 26px; }
+            .foot-grid { font-size: 11.5px; line-height: 1.8; }
+            .contact-row { display: block; font-size: 14px; }
+            .contact-row .label { display: block; margin-bottom: 1px; }
+            .id-content { padding-left: calc(var(--photo) + 12px); }
+            .btn { align-self: stretch; justify-content: center; font-size: 10.5px; letter-spacing: .04em; padding: 12px 12px; }
+            .icons { gap: 6px; flex-wrap: wrap; }
+            .icon-btn { width: 36px; height: 36px; }
+            .icon-btn svg { width: 15px; height: 15px; }
+            .foot-grid { margin-top: 36px; }
+            .title-line { font-size: 11px; letter-spacing: .1em; }
+            .tagline { font-size: 11.5px; letter-spacing: .3em; text-indent: .3em; }
+        }
 
-            .card-footer {
-                grid-template-columns: 1fr;
-                text-align: center;
-            }
+        @media (max-width: 360px) {
+            :root { --pad: 18px; --photo: 84px; --slope: 48px; }
+            .icon-btn { width: 34px; height: 34px; }
+            .icons { gap: 5px; }
+            .contact-row a { font-size: 13px; }
+            .foot-grid { grid-template-columns: 1fr; row-gap: 14px; }
+            .foot-right { text-align: left; }
+            .tagline { font-size: 11px; letter-spacing: .24em; text-indent: .24em; }
+        }
 
-            .right-align {
-                text-align: center;
-            }
-
-            .bottom-banner {
-                grid-column: span 1;
-            }
+        @media (max-width: 340px) {
+            .title-line { white-space: normal; }
+            .watermark { display: none; }
         }
     </style>
 </head>
 <body>
 
     <div class="card">
-        
-        <!-- Header & Logo Line -->
-        <div class="card-header">
-            <img src="../logo.png" >
-        </div>
 
-        <!-- Profile Detail Panel -->
-        <div class="card-body">
-            <div class="profile-container">
-                <img class="profile-pic" src="profile.jpeg" alt="Ona Nell Profile Picture">
-            </div>
-            <div class="bio-info">
+        <!-- Header: EYS logo, top right -->
+        <header class="card-header">
+            <!-- The real EYS logo lives at ../logo.png.
+                 If it is missing, the SVG monogram below is shown instead. -->
+            <img id="logo" class="logo" src="../logo.png" alt="EYS — Prokureurs · Attorneys"
+                 onerror="document.getElementById('logo-svg').style.display='block'; this.remove();">
+            <svg id="logo-svg" class="logo-svg" viewBox="-4 -7 197 111" style="display:none" role="img" aria-label="EYS logo">
+                <rect x="0" y="0" width="71.4" height="100" fill="#9D2440"/>
+                <g fill="#FFFFFF">
+                    <path d="M50,0 h21.4 v100 H50 Z M36,0 h37.4 v21.4 H36 Z M40,45 h33.4 v17.9 H40 Z M36,78.6 h37.4 v21.4 H36 Z"/>
+                    <path d="M32,0 L85.7,57.3 V100 h21.4 V57.1 L129.3,0 h-21.4 L91.9,41.1 L53.4,0 Z"/>
+                    <path d="M111,0 h64 v21.4 h-42.6 v17.9 h42.6 v39.3 h-64 V78.6 h42.6 V60.7 H111 Z"/>
+                    <circle cx="182" cy="4" r="6.8" fill="none" stroke="#FFFFFF" stroke-width="1.4"/>
+                    <text x="178.7" y="8" font-family="Montserrat, Arial, sans-serif" font-size="9" font-weight="700" fill="#FFFFFF">R</text>
+                </g>
+            </svg>
+        </header>
+
+        <!-- Diagonal seam with parallel maroon rule -->
+        <div class="stripe" aria-hidden="true"></div>
+
+        <!-- Paper band -->
+        <main class="identity">
+            <svg class="watermark" viewBox="-4 -7 197 111" aria-hidden="true">
+                <rect x="0" y="0" width="71.4" height="100" fill="currentColor" opacity=".55"/>
+                <path fill="currentColor" d="M50,0 h21.4 v100 H50 Z M36,0 h37.4 v21.4 H36 Z M40,45 h33.4 v17.9 H40 Z M36,78.6 h37.4 v21.4 H36 Z"/>
+                <path fill="currentColor" d="M32,0 L85.7,57.3 V100 h21.4 V57.1 L129.3,0 h-21.4 L91.9,41.1 L53.4,0 Z"/>
+                <path fill="currentColor" d="M111,0 h64 v21.4 h-42.6 v17.9 h42.6 v39.3 h-64 V78.6 h42.6 V60.7 H111 Z"/>
+            </svg>
+
+            <div class="id-content">
                 <h1>Ona Nell</h1>
-                <div class="title-tag">Director | BLC LLB</div>
-                
-                <!-- This triggers the direct download of your VCF file -->
-                <a href="contact.vcf" class="save-contact-btn" download="Ona_Nell_Contact.vcf">
-                    📥 Save to Contacts
-                </a>
+                <p class="title-line">Director <span class="sep">|</span> <em>BLC LLB</em></p>
 
-                <div class="contact-row">
-                    <strong>Cell:</strong> <a href="tel:+27 82 568 2978">082 568 2978</a>
+                <div class="contact-list">
+                    <div class="contact-row">
+                        <span class="label">Cell</span>
+                        <a href="tel:+278****2978">082 568 2978</a>
+                    </div>
+                    <div class="contact-row">
+                        <span class="label">E-Mail</span>
+                        <a href="mailto:ona@eyslaw.co.za">ona@eyslaw.co.za</a>
+                    </div>
                 </div>
-                <div class="contact-row">
-                    <strong>E-Mail:</strong> <a href="mailto:ona@eyslaw.co.za">ona@eyslaw.co.za</a>
+
+                <div class="actions">
+                    <a class="btn" href="contact.vcf" download="Ona-Nell-EYS.vcf">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 3v10m0 0l-4-4m4 4l4-4"/>
+                            <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/>
+                        </svg>
+                        Save to Contacts
+                    </a>
+                    <div class="icons">
+                    <a class="icon-btn" href="tel:+278****2978" aria-label="Call Ona Nell">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.9.34 1.79.66 2.64a2 2 0 0 1-.45 2.11L8 9.72a16 16 0 0 0 6 6l1.25-1.25a2 2 0 0 1 2.11-.45c.85.32 1.74.54 2.64.66A2 2 0 0 1 22 16.92z"/>
+                        </svg>
+                    </a>
+                    <a class="icon-btn" href="https://wa.me/278****2978" target="_blank" rel="noopener" aria-label="WhatsApp Ona Nell">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 21.5c-1.6 0-3.2-.4-4.6-1.1L3 22l1.7-4.2A9.5 9.5 0 1 1 12 21.5z" stroke-width="1.6"/>
+                            <path d="M9 8.1c.3-.6 1-.7 1.4-.3l.9 1c.3.3.2.7-.1 1l-.3.3c.5 1 1.4 1.9 2.4 2.4l.3-.3c.3-.3.7-.4 1-.1l1 1c.4.3.4 1-.1 1.3-.8.5-1.8.5-2.6.1-2.3-1.1-4.2-3-5.2-5.3-.4-.8-.3-1.8.3-2.5z" stroke-width="1.3"/>
+                        </svg>
+                    </a>
+                    <a class="icon-btn" href="mailto:ona@eyslaw.co.za" aria-label="Email Ona Nell">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="2.5" y="4.5" width="19" height="15" rx="2.5"/>
+                            <path d="m3.5 6.5 8.5 6.5 8.5-6.5"/>
+                        </svg>
+                    </a>
+                    <a class="icon-btn" href="https://eyslaw.co.za" target="_blank" rel="noopener" aria-label="Visit eyslaw.co.za">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="9.5"/>
+                            <path d="M2.5 12h19M12 2.5c2.7 2.6 4 6 4 9.5s-1.3 6.9-4 9.5c-2.7-2.6-4-6-4-9.5s1.3-6.9 4-9.5z"/>
+                        </svg>
+                    </a>
+                    </div>
                 </div>
             </div>
-        </div>
+        </main>
 
-        <!-- Corporate Footnote Addresses & Landlines -->
-        <div class="card-footer">
-            <div class="footer-column">
-                <p>Suite 202</p>
-                <p>Waterkloof Gardens</p>
-                <p>270 Main Street</p>
-                <p>Brooklyn</p>
-                <p>Pretoria</p>
-                <p>0181</p>
-            </div>
-            
-            <div class="footer-column right-align">
-                <p>Tel: <a href="tel:+27 12 346 2302">(012) 346 2302</a> | <a href="tel:0123462431">(012) 346 2431</a></p>
-                <p>Faks/Fax: (012) 346 5564</p>
-                <p><a href="https://eyslaw.co.za" target="_blank">www.eyslaw.co.za</a></p>
-                <p>Posbus/PO Box 6492, Pretoria, 0001</p>
-            </div>
+        <!-- Charcoal footer: portrait bleeds across the seam -->
+        <footer class="card-footer">
+            <img class="portrait" src="profile.jpeg" alt="Ona Nell">
 
-            <div class="bottom-banner">
-                Prokureurs <span>&bull;</span> Attorneys
+            <div class="foot-grid">
+                <address>
+                    Suite 202<br>
+                    Waterkloof Gardens<br>
+                    270 Main Street<br>
+                    Brooklyn, Pretoria<br>
+                    0181
+                </address>
+                <div class="foot-right">
+                    <p><span class="fl">Tel:</span> <a href="tel:+271****2302">(012) 346 2302</a><br><a href="tel:+271****2431">(012) 346 2431</a></p>
+                    <p><span class="fl">Faks/Fax:</span> (012) 346 5564</p>
+                    <p><a class="site" href="https://eyslaw.co.za" target="_blank" rel="noopener">www.eyslaw.co.za</a></p>
+                    <p><span class="fl">Posbus/PO Box</span> 6492, Pretoria,&nbsp;0001</p>
+                </div>
             </div>
-        </div>
+        </footer>
+
+        <div class="tagline">Prokureurs<span class="dot">&bull;</span>Attorneys</div>
 
     </div>
-
 </body>
 </html>
